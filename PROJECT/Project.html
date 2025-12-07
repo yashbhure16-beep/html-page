@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Watch Collection</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">WC</div>
+      <div>
+        <h1>Watch Collection</h1>
+        <p class="lead">Hand-picked mechanical & quartz watches</p>
+      </div>
+    </div>
+
+    <div class="controls" role="search">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchInput" placeholder="Search watches, brand or model" aria-label="Search watches" />
+      </div>
+      <select id="sort" class="select" aria-label="Sort options">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="newest">Newest</option>
+      </select>
+      <button id="clearBtn" class="button" title="Clear filters">Clear</button>
+    </div>
+  </header>
+
+  <main>
+    <aside aria-label="Filters">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <strong class="muted">Movement</strong>
+        <label class="filter"><input type="checkbox" value="automatic" class="filt-move" checked /> Automatic</label>
+        <label class="filter"><input type="checkbox" value="quartz" class="filt-move" checked /> Quartz</label>
+        <label class="filter"><input type="checkbox" value="mechanical" class="filt-move" checked /> Mechanical</label>
+      </div>
+      <div class="filter-group">
+        <strong class="muted">Material</strong>
+        <label class="filter"><input type="checkbox" value="steel" class="filt-mat" checked /> Stainless Steel</label>
+        <label class="filter"><input type="checkbox" value="leather" class="filt-mat" checked /> Leather</label>
+        <label class="filter"><input type="checkbox" value="titanium" class="filt-mat" checked /> Titanium</label>
+      </div>
+      <div class="filter-group">
+        <strong class="muted">Price</strong>
+        <label class="filter"><input type="checkbox" value="under-300" class="filt-price" checked /> Under $300</label>
+        <label class="filter"><input type="checkbox" value="300-1000" class="filt-price" checked /> $300 – $1,000</label>
+        <label class="filter"><input type="checkbox" value="1000-plus" class="filt-price" checked /> $1,000+</label>
+      </div>
+    </aside>
+
+    <section>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <footer>Showing <span id="count">0</span> watches • Built with ❤️</footer>
+    </section>
+  </main>
+
+  <!-- modal skeleton -->
+  <div id="modalRoot" style="display:none"></div>
+
+  
+        <div class="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal">
+            <div class="large-img"><img src="${product.img}" alt="${product.title} photo" /></div>
+            <div class="specs">
+              <h2>${product.title}</h2>
+              <div class="muted">${product.brand}</div>
+              <div class="price">$${product.price.toLocaleString()}</div>
+              <p>${product.desc}</p>
+              <div class="spec-list">
+                <div class="spec-item"><strong>Movement</strong><div class="muted">${product.movement}</div></div>
+                <div class="spec-item"><strong>Material</strong><div class="muted">${product.material}</div></div>
+                <div class="spec-item"><strong>Tags</strong><div class="muted">${product.tag.join(', ')}</div></div>
+                <div class="spec-item"><strong>Released</strong><div class="muted">${product.date}</div></div>
+              </div>
+              <div style="margin-top:auto;display:flex;gap:8px">
+                <button class="btn primary" id="buyNow">Buy Now</button>
+                <button class="btn" id="closeModal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+  </script>
+</body>
+</html>
